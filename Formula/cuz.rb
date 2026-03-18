@@ -24,18 +24,12 @@ class Cuz < Formula
     bin.install "cuz"
   end
 
-  def post_install
-    system bin/"cuz", "setup"
-  end
-
   def caveats
     <<~EOS
-      cuz is ready. Every Claude Code session will now automatically:
-        • Track why code changes are made
-        • Create intent records on each commit
-        • Read existing intents before modifying code
+      To complete setup, run:
+        cuz setup
 
-      Run `cuz status` in any git repo to check tracking coverage.
+      This configures Claude Code to automatically track intent on every commit.
     EOS
   end
 
